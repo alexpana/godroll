@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebSearch",
+      "WebFetch(domain:bungie-net.github.io)",
+      "Bash(node -e:*)",
+      "Bash(node debug.cjs:*)",
+      "WebFetch(domain:destinyperks.com)",
+      "Bash(curl:*)",
+      "Bash(npm run generate:*)",
+      "Bash(npm run fetch-weapon:*)",
+      "WebFetch(domain:www.blueberries.gg)",
+      "Bash(git init:*)"
+    ]
+  }
+}

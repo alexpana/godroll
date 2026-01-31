@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destiny 2 God Rolls</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: #1d2122;
+      color: #dbdee0;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #fff;
+      font-size: 2rem;
+    }
+
+    h1 span {
+      color: #3498db;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .weapon-card {
+      background: #282f2f;
+      border-radius: 8px;
+      padding: 16px 20px;
+      border: 1px solid #343c3d;
+    }
+
+    .weapon-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #343c3d;
+    }
+
+    .weapon-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      background: #1d2122;
+    }
+
+    .weapon-info {
+      flex: 1;
+    }
+
+    .weapon-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .weapon-name-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .weapon-name-link:hover {
+      text-decoration: underline;
+    }
+
+    .weapon-type {
+      color: #8c9b9d;
+      font-size: 0.85rem;
+    }
+
+    .weapon-meta {
+      color: #5e6d6f;
+      font-size: 0.8rem;
+    }
+
+    .damage-kinetic {
+      color: #c3bcb4;
+    }
+
+    .damage-arc {
+      color: #7aecf5;
+    }
+
+    .damage-solar {
+      color: #f2721b;
+    }
+
+    .damage-void {
+      color: #b185df;
+    }
+
+    .damage-stasis {
+      color: #4d88ff;
+    }
+
+    .damage-strand {
+      color: #35e366;
+    }
+
+    .roll-badges {
+      display: flex;
+      gap: 6px;
+      align-self: flex-start;
+    }
+
+    .roll-badge {
+      background: #3498db;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .roll-badge.tier-s {
+      background: #f1c40f;
+      color: #000;
+    }
+
+    .roll-badge.tier-a {
+      background: #2ecc71;
+      color: #000;
+    }
+
+    .roll-badge.tier-b {
+      background: #3498db;
+      color: #fff;
+    }
+
+    .roll-badge.tier-c {
+      background: #9b59b6;
+      color: #fff;
+    }
+
+    .roll-badge.tier-d {
+      background: #e74c3c;
+      color: #fff;
+    }
+
+    .rolls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .roll {
+      background: #1d2122;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .perk-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .perk-table tr {
+      border-bottom: 1px solid #282f2f;
+    }
+
+    .perk-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .slot-label {
+      width: 100px;
+      padding: 8px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #8c9b9d;
+      background: #232a2a;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .slot-perks {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #dbdee0;
+    }
+
+    .perk-list {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    .perk {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      background: #282f2f;
+      border-radius: 6px;
+    }
+
+    .perk-alt {
+      opacity: 0.7;
+      background: #232a2a;
+    }
+
+    .perk-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1d2122;
+      flex-shrink: 0;
+    }
+
+    .perk-icon-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #343c3d;
+      flex-shrink: 0;
+    }
+
+    .perk-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .perk-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .perk-description {
+      font-size: 0.8rem;
+      color: #8c9b9d;
+      line-height: 1.4;
+    }
+
+    .also-good-section {
+      display: contents;
+    }
+
+    .also-good-label {
+      display: none;
+    }
+
+    /* Mobile */
+    @media (max-width: 500px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .perk-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .weapon-icon {
+        width: 60px;
+        height: 60px;
+      }
+    }
+    .search-container {
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      background: #282f2f;
+      border: 1px solid #343c3d;
+      border-radius: 6px;
+      color: #fff;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #5e6d6f;
+    }
+
+    .search-input:focus {
+      border-color: #3498db;
+    }
+
+    .weapon-card.hidden {
+      display: none;
+    }
+
+    .no-results {
+      text-align: center;
+      color: #5e6d6f;
+      padding: 40px;
+      display: none;
+    }
+
+    .no-results.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>God Rolls</h1>
+  <div class="search-container">
+    <input type="text" class="search-input" placeholder="Search weapons..." id="searchInput" />
+  </div>
+  <div class="container" id="weaponContainer">
+    
+    <div class="weapon-card">
+      <div class="weapon-header">
+        <img class="weapon-icon" src="data/icons/weapon_1211068648.jpg" alt="M-17 &quot;Fast Talker&quot;" />
+        <div class="weapon-info">
+          <div class="weapon-name"><a href="https://www.blueberries.gg/weapons/m-17-fast-talker-god-rolls/" target="_blank" class="weapon-name-link">M-17 &quot;Fast Talker&quot;</a></div>
+          <div class="weapon-type">Submachine Gun</div>
+          <div class="weapon-meta"><span class="damage-kinetic">Kinetic</span> | Kinetic | Primary</div>
+        </div>
+        <div class="roll-badges"><span class="roll-badge tier-a">PvE A</span></div>
+      </div>
+      <div class="rolls">
+        
+      <div class="roll">
+        <table class="perk-table">
+          <tbody>
+            
+        <tr>
+          <td class="slot-label">Barrel</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1124871858.png" alt="Fluted Barrel" />
+      <div class="perk-content">
+        <div class="perk-name">Fluted Barrel</div>
+        <div class="perk-description">Ultra-light barrel. 
+  •  Greatly increases handling speed
+  •  Slightly increases stability</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Magazine</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1946186791.png" alt="Light Heatsink" />
+      <div class="perk-content">
+        <div class="perk-name">Light Heatsink</div>
+        <div class="perk-description">Lightweight, agile battery. Increases handling and vent speed.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 1</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_243981275.png" alt="Attrition Orbs" />
+      <div class="perk-content">
+        <div class="perk-name">Attrition Orbs</div>
+        <div class="perk-description">Dealing sustained damage creates an Orb of Power.</div>
+      </div>
+    </div>
+  <div class="also-good-section"><span class="also-good-label">also good:</span>
+    <div class="perk perk-alt">
+      <img class="perk-icon" src="data/icons/perk_1906147653.png" alt="Demolitionist" />
+      <div class="perk-content">
+        <div class="perk-name">Demolitionist</div>
+        <div class="perk-description">Final blows with this weapon generate an improved amount of grenade energy. Activating your grenade ability reloads this weapon from reserves.</div>
+      </div>
+    </div>
+  </div></div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 2</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_2963273944.png" alt="Master of Arms" />
+      <div class="perk-content">
+        <div class="perk-name">Master of Arms</div>
+        <div class="perk-description">Final blows with any weapon improve this weapon&#039;s damage for an improved duration.</div>
+      </div>
+    </div>
+  <div class="also-good-section"><span class="also-good-label">also good:</span>
+    <div class="perk perk-alt">
+      <img class="perk-icon" src="data/icons/perk_2078520142.png" alt="Crystalline Corpsebloom" />
+      <div class="perk-content">
+        <div class="perk-name">Crystalline Corpsebloom</div>
+        <div class="perk-description">Rapid final blows spawn a larger Stasis crystal near the victim&#039;s location.</div>
+      </div>
+    </div>
+  </div></div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Masterwork</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_154072930.jpg" alt="Cooling Efficiency" />
+      <div class="perk-content">
+        <div class="perk-name">Cooling Efficiency</div>
+        <div class="perk-description">Remarkably improved stats.</div>
+      </div>
+    </div>
+  
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_186337601.jpg" alt="Handling" />
+      <div class="perk-content">
+        <div class="perk-name">Handling</div>
+        <div class="perk-description">Maximized stats.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+    </div>
+  
+    <div class="weapon-card">
+      <div class="weapon-header">
+        <img class="weapon-icon" src="data/icons/weapon_2659286158.jpg" alt="Compact Defender" />
+        <div class="weapon-info">
+          <div class="weapon-name"><a href="https://www.blueberries.gg/weapons/compact-defender-god-rolls/" target="_blank" class="weapon-name-link">Compact Defender</a></div>
+          <div class="weapon-type">Sidearm</div>
+          <div class="weapon-meta"><span class="damage-void">Void</span> | Energy | Primary</div>
+        </div>
+        <div class="roll-badges"><span class="roll-badge tier-s">PvE S</span></div>
+      </div>
+      <div class="rolls">
+        
+      <div class="roll">
+        <table class="perk-table">
+          <tbody>
+            
+        <tr>
+          <td class="slot-label">Barrel</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1124871858.png" alt="Fluted Barrel" />
+      <div class="perk-content">
+        <div class="perk-name">Fluted Barrel</div>
+        <div class="perk-description">Ultra-light barrel. 
+  •  Greatly increases handling speed
+  •  Slightly increases stability</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Magazine</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_807993149.png" alt="Ionized Heatsink" />
+      <div class="perk-content">
+        <div class="perk-name">Ionized Heatsink</div>
+        <div class="perk-description">A large, heavy battery. Increases the time it takes to vent, in exchange for greatly reduced heat generation.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 1</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1926441324.png" alt="Destabilizing Rounds" />
+      <div class="perk-content">
+        <div class="perk-name">Destabilizing Rounds</div>
+        <div class="perk-description">Defeating a target creates a Void burst; hitting other targets with this burst makes them volatile and grants you Volatile Rounds for an improved duration.</div>
+      </div>
+    </div>
+  <div class="also-good-section"><span class="also-good-label">also good:</span>
+    <div class="perk perk-alt">
+      <img class="perk-icon" src="data/icons/perk_2039482529.png" alt="Cooling Baubles" />
+      <div class="perk-content">
+        <div class="perk-name">Cooling Baubles</div>
+        <div class="perk-description">Collecting an elemental pickup or an Orb of Power reduces slightly more heat.</div>
+      </div>
+    </div>
+  </div></div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 2</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1909124648.png" alt="Thermal Atomization" />
+      <div class="perk-content">
+        <div class="perk-name">Thermal Atomization</div>
+        <div class="perk-description">While at high heat, this weapon deals increased damage and causes targets to explode when defeated.</div>
+      </div>
+    </div>
+  
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_2109543898.png" alt="Desperate Measures" />
+      <div class="perk-content">
+        <div class="perk-name">Desperate Measures</div>
+        <div class="perk-description">Weapon final blows grant bonus damage. Melee and grenade final blows grant a larger damage bonus that can stack.</div>
+      </div>
+    </div>
+  <div class="also-good-section"><span class="also-good-label">also good:</span>
+    <div class="perk perk-alt">
+      <img class="perk-icon" src="data/icons/perk_776531651.png" alt="Repulsor Brace" />
+      <div class="perk-content">
+        <div class="perk-name">Repulsor Brace</div>
+        <div class="perk-description">Defeating a Void-debuffed target grants an overshield.</div>
+      </div>
+    </div>
+  </div></div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Masterwork</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_154072930.jpg" alt="Cooling Efficiency" />
+      <div class="perk-content">
+        <div class="perk-name">Cooling Efficiency</div>
+        <div class="perk-description">Remarkably improved stats.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+    </div>
+  
+    <div class="weapon-card">
+      <div class="weapon-header">
+        <img class="weapon-icon" src="data/icons/weapon_1131793448.jpg" alt="Monody-44" />
+        <div class="weapon-info">
+          <div class="weapon-name"><a href="https://www.blueberries.gg/weapons/monody-44-god-rolls/" target="_blank" class="weapon-name-link">Monody-44</a></div>
+          <div class="weapon-type">Fusion Rifle</div>
+          <div class="weapon-meta"><span class="damage-void">Void</span> | Energy | Special</div>
+        </div>
+        <div class="roll-badges"><span class="roll-badge tier-b">PvE B</span></div>
+      </div>
+      <div class="rolls">
+        
+      <div class="roll">
+        <table class="perk-table">
+          <tbody>
+            
+        <tr>
+          <td class="slot-label">Barrel</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1124871858.png" alt="Fluted Barrel" />
+      <div class="perk-content">
+        <div class="perk-name">Fluted Barrel</div>
+        <div class="perk-description">Ultra-light barrel. 
+  •  Greatly increases handling speed
+  •  Slightly increases stability</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Magazine</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_689005463.png" alt="Accelerated Coils" />
+      <div class="perk-content">
+        <div class="perk-name">Accelerated Coils</div>
+        <div class="perk-description">Speeds up charge.
+  •  Faster charge time
+  •  Decreases impact damage</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 1</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_243981275.png" alt="Attrition Orbs" />
+      <div class="perk-content">
+        <div class="perk-name">Attrition Orbs</div>
+        <div class="perk-description">Dealing sustained damage creates an Orb of Power.</div>
+      </div>
+    </div>
+  
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_906981559.png" alt="Discord" />
+      <div class="perk-content">
+        <div class="perk-name">Discord</div>
+        <div class="perk-description">Final blows with another weapon grant this weapon increased speed aiming down sights, accuracy, and airborne effectiveness for a longer duration. When Discord is active, final blows refund ammo.</div>
+      </div>
+    </div>
+  <div class="also-good-section"><span class="also-good-label">also good:</span>
+    <div class="perk perk-alt">
+      <img class="perk-icon" src="data/icons/perk_776531651.png" alt="Repulsor Brace" />
+      <div class="perk-content">
+        <div class="perk-name">Repulsor Brace</div>
+        <div class="perk-description">Defeating a Void-debuffed target grants an overshield.</div>
+      </div>
+    </div>
+  </div></div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 2</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_2037312142.png" alt="Controlled Burst" />
+      <div class="perk-content">
+        <div class="perk-name">Controlled Burst</div>
+        <div class="perk-description">Landing every shot in a burst grants this weapon increased damage and reduced charge time for an improved duration.</div>
+      </div>
+    </div>
+  
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1926441324.png" alt="Destabilizing Rounds" />
+      <div class="perk-content">
+        <div class="perk-name">Destabilizing Rounds</div>
+        <div class="perk-description">Defeating a target creates a Void burst; hitting other targets with this burst makes them volatile and grants you Volatile Rounds for an improved duration.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Masterwork</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_178753455.jpg" alt="Reload Speed" />
+      <div class="perk-content">
+        <div class="perk-name">Reload Speed</div>
+        <div class="perk-description">Maximized stats.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+    </div>
+  
+    <div class="weapon-card">
+      <div class="weapon-header">
+        <img class="weapon-icon" src="data/icons/weapon_593808239.jpg" alt="Refurbished A499" />
+        <div class="weapon-info">
+          <div class="weapon-name"><a href="https://www.blueberries.gg/weapons/refurbished-a499-god-rolls/" target="_blank" class="weapon-name-link">Refurbished A499</a></div>
+          <div class="weapon-type">Sniper Rifle</div>
+          <div class="weapon-meta"><span class="damage-kinetic">Kinetic</span> | Power | Heavy</div>
+        </div>
+        <div class="roll-badges"><span class="roll-badge tier-s">PvE S</span></div>
+      </div>
+      <div class="rolls">
+        
+      <div class="roll">
+        <table class="perk-table">
+          <tbody>
+            
+        <tr>
+          <td class="slot-label">Barrel</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_839105230.png" alt="Arrowhead Brake" />
+      <div class="perk-content">
+        <div class="perk-name">Arrowhead Brake</div>
+        <div class="perk-description">Lightly vented barrel.
+  •  Greatly controls recoil
+  •  Increases handling speed</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Magazine</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_1709045111.png" alt="Flared Magwell" />
+      <div class="perk-content">
+        <div class="perk-name">Flared Magwell</div>
+        <div class="perk-description">Optimized for fast reloading.
+  •  Slightly increases stability
+  •  Greatly increases reload speed</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 1</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_957782887.png" alt="Snapshot Sights" />
+      <div class="perk-content">
+        <div class="perk-name">Snapshot Sights</div>
+        <div class="perk-description">Faster time to aim down sights.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Perk 2</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_3192447905.png" alt="Aggregate Charge" />
+      <div class="perk-content">
+        <div class="perk-name">Aggregate Charge</div>
+        <div class="perk-description">This weapon deals more damage for each elemental debuff applied to the target. Damage bonus is increased.</div>
+      </div>
+    </div>
+  <div class="also-good-section"><span class="also-good-label">also good:</span>
+    <div class="perk perk-alt">
+      <img class="perk-icon" src="data/icons/perk_23371658.png" alt="Box Breathing" />
+      <div class="perk-content">
+        <div class="perk-name">Box Breathing</div>
+        <div class="perk-description">Aiming this weapon for an improved short period without firing grants bonus range and precision damage that resets after firing or exiting zoom.</div>
+      </div>
+    </div>
+  </div></div></td>
+        </tr>
+      
+        <tr>
+          <td class="slot-label">Masterwork</td>
+          <td class="slot-perks"><div class="perk-list">
+    <div class="perk">
+      <img class="perk-icon" src="data/icons/perk_186337601.jpg" alt="Handling" />
+      <div class="perk-content">
+        <div class="perk-name">Handling</div>
+        <div class="perk-description">Maximized stats.</div>
+      </div>
+    </div>
+  </div></td>
+        </tr>
+      
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+    </div>
+  
+  </div>
+  <div class="no-results" id="noResults">No weapons found</div>
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const container = document.getElementById('weaponContainer');
+    const noResults = document.getElementById('noResults');
+    const weapons = container.querySelectorAll('.weapon-card');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      weapons.forEach(card => {
+        const name = card.querySelector('.weapon-name').textContent.toLowerCase();
+        const type = card.querySelector('.weapon-type').textContent.toLowerCase();
+        const matches = !query || name.includes(query) || type.includes(query);
+
+        card.classList.toggle('hidden', !matches);
+        if (matches) visibleCount++;
+      });
+
+      noResults.classList.toggle('visible', visibleCount === 0);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+  </script>
+</body>
+</html>

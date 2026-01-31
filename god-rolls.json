@@ -1,0 +1,92 @@
+{
+  "weapons": [
+    {
+      "hash": 1211068648,
+      "name": "M-17 Fast Talker",
+      "url": "https://www.blueberries.gg/weapons/m-17-fast-talker-god-rolls/",
+      "tier": "A",
+      "rolls": [
+        {
+          "name": "PvE Roll: All-Around",
+          "barrel": {
+            "best": ["Fluted Barrel"]
+          },
+          "magazine": {
+            "best": ["Light Heatsink"]
+          },
+          "perk1": {
+            "best": ["Attrition Orbs"],
+            "alsoGood": ["Demolitionist"]
+          },
+          "perk2": {
+            "best": ["Master of Arms"],
+            "alsoGood": ["Crystalline Corpsebloom"]
+          },
+          "masterwork": {
+            "best": ["Cooling Efficiency", "Handling"]
+          }
+        }
+      ]
+    },
+    {
+      "hash": 2659286158,
+      "name": "Compact Defender",
+      "url": "https://www.blueberries.gg/weapons/compact-defender-god-rolls/",
+      "tier": "S",
+      "rolls": [
+        {
+          "name": "PvE Roll: All-Around",
+          "barrel": {
+            "best": ["Fluted Barrel"]
+          },
+          "magazine": {
+            "best": ["Ionized Heatsink"]
+          },
+          "perk1": {
+            "best": ["Destabilizing Rounds"],
+            "alsoGood": ["Cooling Baubles"]
+          },
+          "perk2": {
+            "best": ["Thermal Atomization", "Desperate Measures"],
+            "alsoGood": ["Repulsor Brace"]
+          },
+          "masterwork": {
+            "best": ["Cooling Efficiency"]
+          }
+        }
+      ]
+    },
+    {
+      "hash": 1131793448,
+      "name": "Monody-44",
+      "url": "https://www.blueberries.gg/weapons/monody-44-god-rolls/",
+      "tier": "B",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Fluted Barrel"] },
+          "magazine": { "best": ["Accelerated Coils"] },
+          "perk1": { "best": ["Attrition Orbs", "Discord"], "alsoGood": ["Repulsor Brace"] },
+          "perk2": { "best": ["Controlled Burst", "Destabilizing Rounds"] },
+          "masterwork": { "best": ["Reload Speed"] }
+        }
+      ]
+    },
+    {
+      "hash": 593808239,
+      "name": "Refurbished A499",
+      "url": "https://www.blueberries.gg/weapons/refurbished-a499-god-rolls/",
+      "tier": "S",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Arrowhead Brake"] },
+          "magazine": { "best": ["Flared Magwell"] },
+          "perk1": { "best": ["Snapshot Sights"] },
+          "perk2": { "best": ["Aggregate Charge"], "alsoGood": ["Box Breathing"] },
+          "masterwork": { "best": ["Handling"] }
+        }
+      ]
+    }
+  ]
+}
