@@ -20,6 +20,20 @@ npm run fetch-weapon 2742412890
 npm run generate
 ```
 
+## Deployment
+
+The site is hosted on GitHub Pages at **https://alexpana.github.io/godroll/**
+
+To deploy updates:
+```bash
+npm run generate
+git add docs/ god-rolls.json
+git commit -m "Update god rolls"
+git push
+```
+
+The `docs/` folder contains the static site served by GitHub Pages.
+
 ## Architecture
 
 The project has a three-stage pipeline:
@@ -28,14 +42,22 @@ The project has a three-stage pipeline:
 
 2. **fetch-weapon.ts** - Looks up a weapon in the cached manifest, extracts its perk socket structure, downloads perk icons, and saves the processed weapon data to `data/items/{hash}.json`.
 
-3. **generate-html.ts** - Reads `god-rolls.json` (user-defined god roll configurations), resolves perk data from weapon files and manifest, and generates `index.html`.
+3. **generate-html.ts** - Reads `god-rolls.json` (user-defined god roll configurations), resolves perk data from weapon files and manifest, and generates `docs/index.html`.
+
+## Adding New Weapons
+
+1. Fetch the weapon data: `npm run fetch-weapon "Weapon Name"`
+2. Look up god roll recommendations at https://www.blueberries.gg/weapons/{weapon-name}-god-rolls/
+3. Add an entry to `god-rolls.json` with the hash, name, tier, URL, and roll configurations
+4. Regenerate and deploy: `npm run generate && git add docs/ god-rolls.json && git commit -m "Add weapon" && git push`
 
 ## Key Files
 
-- `god-rolls.json` - User-defined god rolls in format: `{ weapons: [{ hash, name, rolls: [{ name, perk1, perk2, ... }] }] }`
+- `god-rolls.json` - User-defined god rolls in format: `{ weapons: [{ hash, name, tier, url, rolls: [...] }] }`
+- `docs/` - Static site output for GitHub Pages (index.html + icons)
 - `data/manifest-content.json` - Cached Bungie manifest (gitignored, ~100MB)
 - `data/items/*.json` - Processed weapon data with perk information
-- `data/icons/` - Downloaded perk and weapon icons
+- `data/icons/` - Downloaded perk and weapon icons (copied to docs/data/icons/)
 
 ## Environment
 
