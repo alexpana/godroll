@@ -8,7 +8,9 @@ const ITEMS_DIR = path.join(DATA_DIR, "items");
 const ICONS_DIR = path.join(DATA_DIR, "icons");
 const MANIFEST_CONTENT = path.join(DATA_DIR, "manifest-content.json");
 const GOD_ROLLS_PATH = path.join(process.cwd(), "god-rolls.json");
-const OUTPUT_PATH = path.join(process.cwd(), "index.html");
+const DOCS_DIR = path.join(process.cwd(), "docs");
+const DOCS_ICONS_DIR = path.join(DOCS_DIR, "data", "icons");
+const OUTPUT_PATH = path.join(DOCS_DIR, "index.html");
 
 // Cache for manifest perk lookups
 let manifestCache: Record<string, any> | null = null;
@@ -61,12 +63,20 @@ async function downloadIcon(iconPath: string, localName: string): Promise<string
   if (!fs.existsSync(ICONS_DIR)) {
     fs.mkdirSync(ICONS_DIR, { recursive: true });
   }
+  if (!fs.existsSync(DOCS_ICONS_DIR)) {
+    fs.mkdirSync(DOCS_ICONS_DIR, { recursive: true });
+  }
 
   const ext = path.extname(iconPath) || ".png";
   const localPath = path.join(ICONS_DIR, `${localName}${ext}`);
+  const docsPath = path.join(DOCS_ICONS_DIR, `${localName}${ext}`);
   const relativePath = `data/icons/${localName}${ext}`;
 
   if (fs.existsSync(localPath)) {
+    // Ensure icon is also in docs folder
+    if (!fs.existsSync(docsPath)) {
+      fs.copyFileSync(localPath, docsPath);
+    }
     return relativePath;
   }
 
@@ -81,6 +91,7 @@ async function downloadIcon(iconPath: string, localName: string): Promise<string
     }
     const buffer = Buffer.from(await response.arrayBuffer());
     fs.writeFileSync(localPath, buffer);
+    fs.writeFileSync(docsPath, buffer);
     return relativePath;
   } catch (err) {
     console.warn(`Error downloading icon: ${url}`);
@@ -820,6 +831,9 @@ async function generateHtml(godRolls: GodRollsInput): Promise<string> {
 
 // Main
 async function main() {
+  if (!fs.existsSync(DOCS_DIR)) {
+    fs.mkdirSync(DOCS_DIR, { recursive: true });
+  }
   const godRolls = loadGodRolls();
   const html = await generateHtml(godRolls);
   fs.writeFileSync(OUTPUT_PATH, html);
