@@ -87,6 +87,100 @@
           "masterwork": { "best": ["Handling"] }
         }
       ]
+    },
+    {
+      "hash": 780388162,
+      "name": "Modified B-7 Pistol",
+      "url": "https://www.blueberries.gg/weapons/modified-b-7-pistol-god-rolls/",
+      "tier": "A",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Fluted Barrel"] },
+          "magazine": { "best": ["Enhanced Heatsink"] },
+          "perk1": { "best": ["Firefly", "Demolitionist"] },
+          "perk2": { "best": ["Headstone", "Thermal Atomization"] },
+          "masterwork": { "best": ["Handling"] },
+          "origin": { "best": ["Accelerated Assault"] }
+        }
+      ]
+    },
+    {
+      "hash": 2214011848,
+      "name": "Uncivil Discourse",
+      "url": "https://www.blueberries.gg/weapons/uncivil-discourse-god-rolls/",
+      "tier": "S",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Fluted Barrel"] },
+          "magazine": { "best": ["Ionized Heatsink"] },
+          "perk1": { "best": ["Air Trigger"], "alsoGood": ["Cooling Baubles"] },
+          "perk2": { "best": ["Precision Instrument"], "alsoGood": ["Frenzy"] },
+          "masterwork": { "best": ["Cooling Efficiency"] },
+          "origin": { "best": ["Accelerated Assault"] }
+        }
+      ]
+    },
+    {
+      "hash": 1323862250,
+      "name": "Riptide",
+      "url": "https://www.blueberries.gg/weapons/riptide-god-rolls/",
+      "tier": "S",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Fluted Barrel"] },
+          "magazine": { "best": ["Enhanced Battery"] },
+          "perk1": { "best": ["Auto-Loading Holster", "Overflow"], "alsoGood": ["Subsistence"] },
+          "perk2": { "best": ["Chill Clip", "Controlled Burst"], "alsoGood": ["Crystalline Corpsebloom"] },
+          "masterwork": { "best": ["Reload Speed", "Charge Time"] },
+          "origin": { "best": ["Wild Card"] }
+        }
+      ]
+    },
+    {
+      "hash": 117803219,
+      "name": "King Orfeo",
+      "url": "https://www.blueberries.gg/weapons/king-orfeo-god-rolls/",
+      "tier": "A",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Flexible String"] },
+          "magazine": { "best": ["Compact Arrow Shaft"] },
+          "perk1": { "best": ["Explosive Head"], "alsoGood": ["Shoot to Loot", "Archer's Tempo"] },
+          "perk2": { "best": ["Meganeura"], "alsoGood": ["Jolting Feedback"] },
+          "masterwork": { "best": ["Draw Time", "Reload Speed"] },
+          "origin": { "best": ["Nail, Meet Hammer"] }
+        }
+      ]
+    },
+    {
+      "hash": 747264627,
+      "name": "Peculiar Charm",
+      "url": "https://www.blueberries.gg/weapons/peculiar-charm-god-rolls/",
+      "tier": "S",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Smallbore"] },
+          "magazine": { "best": ["Extended Mag"] },
+          "perk1": { "best": ["Shoot to Loot"], "alsoGood": ["Attrition Orbs"] },
+          "perk2": { "best": ["Kinetic Tremors"] },
+          "masterwork": { "best": ["Stability"] },
+          "origin": { "best": ["Hand-Laid Stock"] }
+        },
+        {
+          "name": "PvP",
+          "barrel": { "best": ["Smallbore"] },
+          "magazine": { "best": ["Accurized Rounds"] },
+          "perk1": { "best": ["Rangefinder"], "alsoGood": ["Lone Wolf"] },
+          "perk2": { "best": ["Headseeker"] },
+          "masterwork": { "best": ["Range"] },
+          "origin": { "best": ["Hand-Laid Stock"] }
+        }
+      ]
     }
   ]
 }

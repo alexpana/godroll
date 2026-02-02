@@ -214,15 +214,16 @@ function generatePerkHtml(
 interface PerkSlot {
   label: string;
   key: string;
+  columnIndex: number; // Maps to weapon data column
 }
 
 const PERK_SLOTS: PerkSlot[] = [
-  { label: "Barrel", key: "barrel" },
-  { label: "Magazine", key: "magazine" },
-  { label: "Perk 1", key: "perk1" },
-  { label: "Perk 2", key: "perk2" },
-  { label: "Origin", key: "origin" },
-  { label: "Masterwork", key: "masterwork" },
+  { label: "Barrel", key: "barrel", columnIndex: 1 },
+  { label: "Magazine", key: "magazine", columnIndex: 2 },
+  { label: "Perk 1", key: "perk1", columnIndex: 3 },
+  { label: "Perk 2", key: "perk2", columnIndex: 4 },
+  { label: "Origin", key: "origin", columnIndex: 5 },
+  { label: "Masterwork", key: "masterwork", columnIndex: 0 },
 ];
 
 interface ResolvedPerk {
@@ -231,7 +232,24 @@ interface ResolvedPerk {
   description: string;
 }
 
-async function resolvePerk(name: string): Promise<ResolvedPerk> {
+async function resolvePerk(name: string, weapon: WeaponData | null, columnIndex: number): Promise<ResolvedPerk> {
+  // First try to find in weapon's stored perks
+  if (weapon && columnIndex > 0) {
+    const column = weapon.perks.find((c) => c.columnIndex === columnIndex);
+    if (column) {
+      const searchName = name.toLowerCase();
+      const found = column.perks.find((p) => p.name.toLowerCase() === searchName);
+      if (found) {
+        return {
+          name: found.name,
+          icon: found.iconLocal || `https://www.bungie.net${found.icon}`,
+          description: found.description,
+        };
+      }
+    }
+  }
+
+  // Fall back to manifest lookup
   const perk = await findPerkInManifest(name);
   if (perk) {
     return {
@@ -264,14 +282,18 @@ function renderPerk(perk: ResolvedPerk, isAlsoGood: boolean = false): string {
   `;
 }
 
-async function formatPerkRow(tier: { best: string[]; alsoGood?: string[] } | undefined): Promise<string> {
+async function formatPerkRow(
+  tier: { best: string[]; alsoGood?: string[] } | undefined,
+  weapon: WeaponData | null,
+  columnIndex: number
+): Promise<string> {
   if (!tier) return "";
 
   let html = '<div class="perk-list">';
 
   // Best perks
   for (const name of tier.best) {
-    const perk = await resolvePerk(name);
+    const perk = await resolvePerk(name, weapon, columnIndex);
     html += renderPerk(perk, false);
   }
 
@@ -279,7 +301,7 @@ async function formatPerkRow(tier: { best: string[]; alsoGood?: string[] } | und
   if (tier.alsoGood?.length) {
     html += '<div class="also-good-section"><span class="also-good-label">also good:</span>';
     for (const name of tier.alsoGood) {
-      const perk = await resolvePerk(name);
+      const perk = await resolvePerk(name, weapon, columnIndex);
       html += renderPerk(perk, true);
     }
     html += '</div>';
@@ -299,7 +321,6 @@ async function generateWeaponCard(
   const damageType = DamageTypeNames[weapon.damageType] || "Kinetic";
 
   let rollsHtml = "";
-  let rollBadgesHtml = "";
 
   for (const roll of godRoll.rolls) {
     let rowsHtml = "";
@@ -315,7 +336,7 @@ async function generateWeaponCard(
       const tier = rollData[perkSlot.key as keyof typeof rollData] as { best: string[]; alsoGood?: string[] } | undefined;
       if (!tier) continue;
 
-      const perkHtml = await formatPerkRow(tier);
+      const perkHtml = await formatPerkRow(tier, weapon, perkSlot.columnIndex);
       if (!perkHtml) continue;
 
       rowsHtml += `
@@ -326,8 +347,17 @@ async function generateWeaponCard(
       `;
     }
 
+    // Extract just the roll type (e.g., "PvE" from "PvE Roll: All-Around")
+    const badgeName = roll.name.split(/\s*Roll\s*|:/i)[0].trim();
+    const rollTypeClass = badgeName.toLowerCase().includes('pvp') ? 'roll-badge-pvp' : 'roll-badge-pve';
+    const tierBadge = godRoll.tier ? `<span class="tier-badge tier-${godRoll.tier.toLowerCase()}">${godRoll.tier}</span>` : "";
+
     rollsHtml += `
       <div class="roll">
+        <div class="roll-badges-overlay">
+          <span class="roll-badge ${rollTypeClass}">${escapeHtml(badgeName)}</span>
+          ${tierBadge}
+        </div>
         <table class="perk-table">
           <tbody>
             ${rowsHtml}
@@ -335,11 +365,6 @@ async function generateWeaponCard(
         </table>
       </div>
     `;
-    // Extract just the roll type (e.g., "PvE" from "PvE Roll: All-Around")
-    const badgeName = roll.name.split(/\s*Roll\s*|:/i)[0].trim();
-    const tierClass = godRoll.tier ? ` tier-${godRoll.tier.toLowerCase()}` : "";
-    const tierText = godRoll.tier ? ` ${godRoll.tier}` : "";
-    rollBadgesHtml += `<span class="roll-badge${tierClass}">${escapeHtml(badgeName)}${tierText}</span>`;
   }
 
   const weaponName = godRoll.url
@@ -355,7 +380,6 @@ async function generateWeaponCard(
           <div class="weapon-type">${escapeHtml(weapon.itemTypeDisplayName)}</div>
           <div class="weapon-meta"><span class="damage-${damageType.toLowerCase()}">${damageType}</span> | ${slot} | ${ammoType}</div>
         </div>
-        <div class="roll-badges">${rollBadgesHtml}</div>
       </div>
       <div class="rolls">
         ${rollsHtml}
@@ -501,48 +525,6 @@ async function generateHtml(godRolls: GodRollsInput): Promise<string> {
       color: #35e366;
     }
 
-    .roll-badges {
-      display: flex;
-      gap: 6px;
-      align-self: flex-start;
-    }
-
-    .roll-badge {
-      background: #3498db;
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .roll-badge.tier-s {
-      background: #f1c40f;
-      color: #000;
-    }
-
-    .roll-badge.tier-a {
-      background: #2ecc71;
-      color: #000;
-    }
-
-    .roll-badge.tier-b {
-      background: #3498db;
-      color: #fff;
-    }
-
-    .roll-badge.tier-c {
-      background: #9b59b6;
-      color: #fff;
-    }
-
-    .roll-badge.tier-d {
-      background: #e74c3c;
-      color: #fff;
-    }
-
     .rolls {
       display: flex;
       flex-direction: column;
@@ -553,6 +535,69 @@ async function generateHtml(godRolls: GodRollsInput): Promise<string> {
       background: #1d2122;
       border-radius: 6px;
       overflow: hidden;
+      position: relative;
+    }
+
+    .roll-badges-overlay {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .roll-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .roll-badge-pve {
+      background: #3498db;
+      color: #fff;
+    }
+
+    .roll-badge-pvp {
+      background: #e74c3c;
+      color: #fff;
+    }
+
+    .tier-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tier-badge.tier-s {
+      background: #f1c40f;
+      color: #000;
+    }
+
+    .tier-badge.tier-a {
+      background: #2ecc71;
+      color: #000;
+    }
+
+    .tier-badge.tier-b {
+      background: #3498db;
+      color: #fff;
+    }
+
+    .tier-badge.tier-c {
+      background: #9b59b6;
+      color: #fff;
+    }
+
+    .tier-badge.tier-d {
+      background: #e74c3c;
+      color: #fff;
     }
 
     .perk-table {
@@ -701,10 +746,37 @@ async function generateHtml(godRolls: GodRollsInput): Promise<string> {
     .no-results.visible {
       display: block;
     }
+
+    .useful-links {
+      max-width: 900px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .useful-links a {
+      color: #8c9b9d;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .useful-links a:hover {
+      color: #3498db;
+    }
   </style>
 </head>
 <body>
   <h1>God Rolls</h1>
+  <div class="useful-links">
+    <a href="https://www.blueberries.gg/" target="_blank">Blueberries</a>
+    <a href="https://app.destinyitemmanager.com/" target="_blank">DIM</a>
+    <a href="https://www.light.gg/" target="_blank">light.gg</a>
+    <a href="https://destinyperks.com/" target="_blank">Destiny Perks</a>
+    <a href="https://destinyrecipes.com/vault" target="_blank">Vault Cleaner</a>
+  </div>
   <div class="search-container">
     <input type="text" class="search-input" placeholder="Search weapons..." id="searchInput" />
   </div>
