@@ -181,6 +181,22 @@
           "origin": { "best": ["Hand-Laid Stock"] }
         }
       ]
+    },
+    {
+      "hash": 1763361847,
+      "name": "Evening SI4",
+      "url": "https://www.blueberries.gg/weapons/destiny-2-best-sidearms/",
+      "tier": "S",
+      "rolls": [
+        {
+          "name": "PvE",
+          "barrel": { "best": ["Arrowhead Brake"], "alsoGood": ["Fluted Barrel"] },
+          "magazine": { "best": ["Flared Magwell"], "alsoGood": ["Tactical Mag"] },
+          "perk1": { "best": ["Subsistence", "Heal Clip"] },
+          "perk2": { "best": ["Incandescent", "Desperate Measures"], "alsoGood": ["Burning Ambition"] },
+          "origin": { "best": ["Omolon Fluid Dynamics"] }
+        }
+      ]
     }
   ]
 }
