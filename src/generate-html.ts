@@ -326,6 +326,14 @@ async function generateWeaponCard(
   godRoll: GodRollsInput["weapons"][0],
   weapon: WeaponData
 ): Promise<string> {
+  // Ensure weapon icon is copied to docs folder
+  if (weapon.iconLocal) {
+    const localPath = path.join(process.cwd(), weapon.iconLocal);
+    const docsPath = path.join(DOCS_ICONS_DIR, path.basename(weapon.iconLocal));
+    if (fs.existsSync(localPath) && !fs.existsSync(docsPath)) {
+      fs.copyFileSync(localPath, docsPath);
+    }
+  }
   const iconSrc = weapon.iconLocal || `https://www.bungie.net${weapon.icon}`;
   const ammoType = AmmoTypeNames[weapon.ammoType] || "Unknown";
   const slot = EquipmentSlotNames[weapon.slot] || "Unknown";
